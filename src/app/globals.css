@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/* Neutral charcoal ramp (no blue/green tint) with a single tungsten accent. */
+:root {
+  --background: #050505;
+  --surface: #121212;
+  --raised: #1c1c1c;
+  --line: #2a2a2a;
+  --foreground: #ebe7df;
+  --muted: #8d8980;
+  /* --accent: #e3a43a; */
+  --accent: #f42eab;
+  --accent-ink: #1a1203;
+  --danger: #e0614f;
+}
+
+/* Applies inside any element marked `group/card` while it is hovered or has keyboard focus, so a mouse and a keyboard get the same effects. */
+@custom-variant card-on (&:where(.group\/card:is(:hover, :focus-visible) *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.rail {
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+/* Soft edges on horizontal rails so artwork fades out instead of being sliced by the screen edge. */
+.rail-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 64px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 64px), transparent 100%);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.animate-kenburns {
+  animation: kenburns 9s ease-out both;
+}
+.animate-hero-progress {
+  animation: hero-progress var(--hero-interval, 8s) linear both;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
