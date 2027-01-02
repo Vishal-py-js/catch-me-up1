@@ -136,16 +136,16 @@ button:hover,
 }
 
 
-/* Gentle float. --float-amp eases in and out, so leaving never snaps. */
+/* Gentle float. The stage owns the values, so poster and shadow stay in sync. */
 @property --float-amp {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
 @property --float-wave {
   syntax: "<number>";
-  inherits: false;
+  inherits: true;
   initial-value: 0;
 }
 
@@ -154,48 +154,45 @@ button:hover,
   to { --float-wave: 1; }
 }
 
-.poster-float {
-  translate: 0 calc(var(--float-amp) * -1 * (1 + var(--float-wave) * 0.8));
+.poster-stage {
   animation: poster-float 2.4s ease-in-out infinite alternate paused;
-  transition:
-    --float-amp 800ms var(--ease-cinematic),
-    box-shadow 800ms var(--ease-cinematic);
+  transition: --float-amp 800ms var(--ease-cinematic);
 }
 
-.group\/card:is(:hover, :focus-visible) .poster-float {
+.group\/card:is(:hover, :focus-visible) .poster-stage {
   animation-play-state: running;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .group\/card:is(:hover, :focus-visible) .poster-float {
-    --float-amp: 5px;
+  .group\/card:is(:hover, :focus-visible) .poster-stage {
+    --float-amp: 5;
   }
 }
 
-/* 1px gradient outline that fades away down the sides */
-.poster-outline {
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(
-    165deg,
-    rgba(196, 181, 253, 0.95),
-    rgba(167, 139, 250, 0.25) 35%,
-    rgba(167, 139, 250, 0.04) 62%,
-    rgba(167, 139, 250, 0.65)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 900ms var(--ease-cinematic);
+/* Height above the floor: 0 at rest, about 5px to 9px while floating */
+.poster-float,
+.poster-shadow {
+  --lift: calc(var(--float-amp) * (1 + var(--float-wave) * 0.8));
 }
 
-.group\/card:is(:hover, :focus-visible) .poster-outline {
-  opacity: 1;
+.poster-float {
+  translate: 0 calc(var(--lift) * -1px);
+  box-shadow: 0 calc(4px + var(--lift) * 1.6px) calc(10px + var(--lift) * 2.4px) -8px rgba(0, 0, 0, 0.85);
+}
+
+/* Higher card = smaller, blurrier, lighter contact shadow */
+.poster-shadow {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: -10px;
+  height: 20px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #000 35%, rgba(0, 0, 0, 0.6) 65%, transparent);
+  scale: calc(1 - var(--lift) * 0.016);
+  filter: blur(calc(3px + var(--lift) * 0.6px));
+  opacity: calc(0.6 + var(--float-amp) * 0.08 - var(--float-wave) * var(--float-amp) * 0.04);
 }
 
 
