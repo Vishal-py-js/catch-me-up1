@@ -13,7 +13,7 @@ export function PosterCard({ item, priority = false }: { item: MediaSummary; pri
       className="group/card block w-full"
       aria-label={`${item.title}${item.year ? `, ${item.year}` : ""}`}
     >
-      <div className="relative isolate aspect-[2/3] overflow-hidden rounded-xl bg-surface transition-[translate,box-shadow] duration-700 ease-(--ease-cinematic) motion-safe:card-on:-translate-y-1.5 card-on:shadow-[0_28px_50px_-20px_rgba(0,0,0,0.9),0_10px_40px_-12px_rgba(139,92,246,0.45)]">
+      <div className="poster-float relative isolate aspect-[2/3] overflow-hidden rounded-xl bg-surface card-on:shadow-[0_30px_50px_-20px_rgba(0,0,0,0.9),0_12px_44px_-12px_rgba(139,92,246,0.4)]">
         {poster ? (
           <Image
             src={poster}
@@ -48,11 +48,9 @@ export function PosterCard({ item, priority = false }: { item: MediaSummary; pri
           </span>
         </div>
 
-        {/* Hairline frame, drawn above the image */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10 transition-shadow duration-700 ease-(--ease-cinematic) card-on:ring-accent/70"
-        />
+        {/* Resting hairline, then the gradient outline that fades in */}
+        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10" />
+        <span aria-hidden className="poster-outline" />
       </div>
 
       <div className="mt-3 flex items-baseline justify-between gap-2">
