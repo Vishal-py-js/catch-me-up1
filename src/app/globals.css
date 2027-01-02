@@ -197,7 +197,7 @@ button:hover,
   );
   scale: calc(1 - var(--lift) * 0.016);
   filter: blur(calc(3px + var(--lift) * 0.6px));
-  opacity: calc(0.6 + var(--float-amp) * 0.08 - var(--float-wave) * var(--float-amp) * 0.04);
+  opacity: calc(0.25 + var(--float-amp) * 0.15 - var(--float-wave) * var(--float-amp) * 0.04);
 }
 
 
