@@ -177,7 +177,7 @@ button:hover,
 
 .poster-float {
   translate: 0 calc(var(--lift) * -1px);
-  box-shadow: 0 calc(4px + var(--lift) * 1.6px) calc(10px + var(--lift) * 2.4px) -8px rgba(167, 139, 250, 0.45);
+  box-shadow: 0 calc(4px + var(--lift) * 1.6px) calc(10px + var(--lift) * 2.4px) -8px rgba(167, 139, 250, 0.3);
 }
 
 /* Higher card = smaller, blurrier, lighter contact shadow */
