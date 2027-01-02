@@ -1,23 +1,45 @@
+
 @import "tailwindcss";
 @import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource/instrument-serif/400.css";
 @import "@fontsource/instrument-serif/400-italic.css";
 
-/* Neutral charcoal ramp (no blue/green tint) with a single tungsten accent. */
+/* =========================================
+   CINEMATIC MIDNIGHT PURPLE THEME
+========================================= */
+
 :root {
-  --background: #050505;
-  --surface: #121212;
-  --raised: #1c1c1c;
-  --line: #2a2a2a;
-  --foreground: #ebe7df;
-  --muted: #8d8980;
-  /* --accent: #e3a43a; */
-  --accent: #f42eab;
-  --accent-ink: #1a1203;
-  --danger: #e0614f;
+  --background: #07060C;
+  --surface: #100D19;
+  --raised: #1B1629;
+  --line: #302442;
+
+  --foreground: #EDE7F5;
+  --muted: #A49AAF;
+
+  /* Signature violet */
+  --accent: #A78BFA;
+  --accent-ink: #100A1B;
+
+  --danger: #EF777F;
+
+  /* Accent variations */
+  --accent-soft: rgba(167, 139, 250, 0.10);
+  --accent-medium: rgba(167, 139, 250, 0.18);
+  --accent-glow: rgba(167, 139, 250, 0.30);
+  --accent-strong: #C4B5FD;
+
+  /* Transition system */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-fast: 220ms;
+  --transition-medium: 400ms;
+  --transition-slow: 650ms;
 }
 
-/* Applies inside any element marked `group/card` while it is hovered or has keyboard focus, so a mouse and a keyboard get the same effects. */
+/* Tailwind theme */
+
 @custom-variant card-on (&:where(.group\/card:is(:hover, :focus-visible) *));
 
 @theme inline {
@@ -30,88 +52,270 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-danger: var(--danger);
+
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
 }
 
+/* =========================================
+   GLOBAL STYLING
+========================================= */
+
 html {
   color-scheme: dark;
   background: var(--background);
+  scroll-behavior: smooth;
+  scrollbar-color: #49365F var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+
   font-family: var(--font-sans);
+
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Selection */
+
 ::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: rgba(167, 139, 250, 0.32);
+  color: #FFFFFF;
 }
+
+/* Focus states */
 
 :focus-visible {
   outline: 1px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 3px;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
+
+/* =========================================
+   IMMERSIVE TRANSITIONS
+========================================= */
+
+/* Smooth interactions for common interactive elements */
+
+a,
+button,
+input,
+select,
+textarea,
+[role="button"] {
+  transition:
+    color var(--transition-medium) var(--ease-cinematic),
+    background-color var(--transition-medium) var(--ease-cinematic),
+    border-color var(--transition-medium) var(--ease-cinematic),
+    box-shadow var(--transition-medium) var(--ease-cinematic),
+    opacity var(--transition-medium) var(--ease-cinematic),
+    transform var(--transition-medium) var(--ease-cinematic);
+}
+
+/* Buttons */
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover,
+[role="button"]:hover {
+  transition-duration: var(--transition-medium);
+}
+
+/* =========================================
+   MOVIE POSTER CARDS
+========================================= */
+
+/*
+  Use group/card on the poster card wrapper.
+  Replaces yellow hover borders with violet.
+*/
+
+.group\/card {
+  position: relative;
+
+  border-color: var(--line);
+
+  transition:
+    transform 600ms var(--ease-cinematic),
+    border-color 500ms var(--ease-cinematic),
+    box-shadow 600ms var(--ease-cinematic),
+    background-color 500ms var(--ease-cinematic);
+
+  will-change: transform;
+}
+
+/* Card hover */
+
+.group\/card:hover,
+.group\/card:focus-visible {
+  border-color: var(--accent) !important;
+
+  outline-color: var(--accent) !important;
+
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.28),
+    0 8px 30px rgba(0, 0, 0, 0.35),
+    0 0 25px rgba(139, 92, 246, 0.13);
+
+  transform: translateY(-6px);
+
+  z-index: 5;
+}
+
+/* Remove yellow Tailwind ring and border colors
+   from elements inside hovered poster cards. */
+
+.group\/card:hover [class*="ring-yellow"],
+.group\/card:hover [class*="border-yellow"],
+.group\/card:hover [class*="outline-yellow"] {
+  --tw-ring-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  outline-color: var(--accent) !important;
+}
+
+/* Poster image animation */
+
+.group\/card img {
+  transition:
+    transform 900ms var(--ease-cinematic),
+    filter 700ms var(--ease-cinematic);
+
+  will-change: transform;
+}
+
+.group\/card:hover img {
+  transform: scale(1.065);
+}
+
+/* Poster image subtle darkening for cinematic feel */
+
+.group\/card:hover img {
+  filter: brightness(1.06) saturate(1.08);
+}
+
+/* Card text */
+
+.group\/card h2,
+.group\/card h3,
+.group\/card p {
+  transition:
+    color 400ms var(--ease-cinematic),
+    opacity 400ms var(--ease-cinematic);
+}
+
+.group\/card:hover h2,
+.group\/card:hover h3 {
+  color: var(--accent-strong);
+}
+
+/* =========================================
+   HORIZONTAL MOVIE RAILS
+========================================= */
 
 .rail {
   scrollbar-width: none;
   scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
 }
 
-/* Soft edges on horizontal rails so artwork fades out instead of being sliced by the screen edge. */
-.rail-fade {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 64px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 64px), transparent 100%);
+.rail::-webkit-scrollbar {
+  display: none;
 }
+
+/* Soft fade on rail edges */
+
+.rail-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 64px),
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 20px,
+    #000 calc(100% - 64px),
+    transparent 100%
+  );
+}
+
+/* =========================================
+   CINEMATIC ANIMATIONS
+========================================= */
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(24px);
+    filter: blur(4px);
   }
+
   to {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
+    filter: blur(0);
   }
 }
+
 @keyframes kenburns {
   from {
-    transform: scale(1.07);
+    transform: scale(1.10);
   }
+
   to {
     transform: scale(1);
   }
 }
+
 @keyframes hero-progress {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
 }
+
+/* Gentle cinematic entrance */
+
 .animate-fade-up {
-  animation: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: fade-up 850ms var(--ease-cinematic) both;
 }
+
+/* Slow movie-poster / hero image reveal */
+
 .animate-kenburns {
-  animation: kenburns 9s ease-out both;
+  animation: kenburns 12s var(--ease-cinematic) both;
 }
+
+/* Hero carousel progress */
+
 .animate-hero-progress {
-  animation: hero-progress var(--hero-interval, 8s) linear both;
+  transform-origin: left center;
+
+  animation:
+    hero-progress var(--hero-interval, 8s) linear both;
 }
-.rail::-webkit-scrollbar {
-  display: none;
-}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
