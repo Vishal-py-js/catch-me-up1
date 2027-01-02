@@ -136,6 +136,69 @@ button:hover,
 }
 
 
+/* Gentle float. --float-amp eases in and out, so leaving never snaps. */
+@property --float-amp {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --float-wave {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes poster-float {
+  from { --float-wave: 0; }
+  to { --float-wave: 1; }
+}
+
+.poster-float {
+  translate: 0 calc(var(--float-amp) * -1 * (1 + var(--float-wave) * 0.8));
+  animation: poster-float 2.4s ease-in-out infinite alternate paused;
+  transition:
+    --float-amp 800ms var(--ease-cinematic),
+    box-shadow 800ms var(--ease-cinematic);
+}
+
+.group\/card:is(:hover, :focus-visible) .poster-float {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .group\/card:is(:hover, :focus-visible) .poster-float {
+    --float-amp: 5px;
+  }
+}
+
+/* 1px gradient outline that fades away down the sides */
+.poster-outline {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    165deg,
+    rgba(196, 181, 253, 0.95),
+    rgba(167, 139, 250, 0.25) 35%,
+    rgba(167, 139, 250, 0.04) 62%,
+    rgba(167, 139, 250, 0.65)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-cinematic);
+}
+
+.group\/card:is(:hover, :focus-visible) .poster-outline {
+  opacity: 1;
+}
+
+
 /* =========================================
    HORIZONTAL MOVIE RAILS
 ========================================= */
