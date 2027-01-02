@@ -135,82 +135,97 @@ button:hover,
   Replaces yellow hover borders with violet.
 */
 
+
+/* =========================================
+   CINEMATIC MOVIE CARD HOVER
+========================================= */
+
+/* Base card */
 .group\/card {
   position: relative;
+  border: 1px solid rgba(167, 139, 250, 0.12) !important;
+  border-radius: 10px;
 
-  border-color: var(--line);
+  outline: none !important;
+
+  box-shadow: 0 0 0 transparent;
 
   transition:
-    transform 600ms var(--ease-cinematic),
-    border-color 500ms var(--ease-cinematic),
-    box-shadow 600ms var(--ease-cinematic),
-    background-color 500ms var(--ease-cinematic);
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 450ms ease,
+    box-shadow 550ms ease !important;
 
   will-change: transform;
 }
 
-/* Card hover */
-
+/* Hover and active card */
 .group\/card:hover,
-.group\/card:focus-visible {
-  border-color: var(--accent) !important;
+.group\/card:focus-visible,
+.group\/card[aria-selected="true"],
+.group\/card[data-active="true"] {
+  border-color: #A78BFA !important;
 
-  outline-color: var(--accent) !important;
+  outline: none !important;
+
+  --tw-ring-color: rgba(167, 139, 250, 0.65) !important;
 
   box-shadow:
-    0 0 0 1px rgba(167, 139, 250, 0.28),
-    0 8px 30px rgba(0, 0, 0, 0.35),
-    0 0 25px rgba(139, 92, 246, 0.13);
+    0 0 0 1px rgba(167, 139, 250, 0.35),
+    0 0 16px rgba(139, 92, 246, 0.22),
+    0 8px 28px rgba(0, 0, 0, 0.45) !important;
 
-  transform: translateY(-6px);
-
+  transform: translateY(-4px);
   z-index: 5;
 }
 
-/* Remove yellow Tailwind ring and border colors
-   from elements inside hovered poster cards. */
-
-.group\/card:hover [class*="ring-yellow"],
-.group\/card:hover [class*="border-yellow"],
-.group\/card:hover [class*="outline-yellow"] {
-  --tw-ring-color: var(--accent) !important;
-  border-color: var(--accent) !important;
-  outline-color: var(--accent) !important;
+/* Override yellow borders and rings on poster wrappers */
+.group\/card:hover :is(
+  [class*="border-yellow"],
+  [class*="border-amber"],
+  [class*="border-orange"],
+  [class*="ring-yellow"],
+  [class*="ring-amber"],
+  [class*="ring-orange"]
+) {
+  border-color: #A78BFA !important;
+  outline-color: #A78BFA !important;
+  --tw-ring-color: rgba(167, 139, 250, 0.65) !important;
 }
 
-/* Poster image animation */
-
+/* Poster image */
 .group\/card img {
   transition:
-    transform 900ms var(--ease-cinematic),
-    filter 700ms var(--ease-cinematic);
-
-  will-change: transform;
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 650ms ease !important;
 }
 
 .group\/card:hover img {
-  transform: scale(1.065);
+  transform: scale(1.045);
+  filter: brightness(1.07) saturate(1.08);
 }
 
-/* Poster image subtle darkening for cinematic feel */
-
-.group\/card:hover img {
-  filter: brightness(1.06) saturate(1.08);
+/* Smooth overlay transitions */
+.group\/card [class*="overlay"],
+.group\/card [class*="Overlay"] {
+  transition: opacity 500ms ease;
 }
 
-/* Card text */
-
-.group\/card h2,
-.group\/card h3,
-.group\/card p {
+/* Play button */
+.group\/card button {
   transition:
-    color 400ms var(--ease-cinematic),
-    opacity 400ms var(--ease-cinematic);
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 350ms ease,
+    box-shadow 400ms ease !important;
 }
 
-.group\/card:hover h2,
-.group\/card:hover h3 {
-  color: var(--accent-strong);
+.group\/card:hover button {
+  box-shadow: 0 0 22px rgba(167, 139, 250, 0.28);
+}
+
+/* Remove yellow focus and active outlines */
+.group\/card:focus,
+.group\/card:active {
+  outline-color: #A78BFA !important;
 }
 
 /* =========================================
