@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 @import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource/instrument-serif/400.css";
@@ -128,105 +127,14 @@ button:hover,
 
 /* =========================================
    MOVIE POSTER CARDS
+   Hover styling lives in PosterCard.tsx.
 ========================================= */
 
-/*
-  Use group/card on the poster card wrapper.
-  Replaces yellow hover borders with violet.
-*/
-
-
-/* =========================================
-   CINEMATIC MOVIE CARD HOVER
-========================================= */
-
-/* Base card */
-.group\/card {
-  position: relative;
-  border: 1px solid rgba(167, 139, 250, 0.12) !important;
-  border-radius: 10px;
-
-  outline: none !important;
-
-  box-shadow: 0 0 0 transparent;
-
-  transition:
-    transform 550ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 450ms ease,
-    box-shadow 550ms ease !important;
-
-  will-change: transform;
+/* Replaces the global focus outline: the poster draws its own ring */
+.group\/card:focus-visible {
+  outline: none;
 }
 
-/* Hover and active card */
-.group\/card:hover,
-.group\/card:focus-visible,
-.group\/card[aria-selected="true"],
-.group\/card[data-active="true"] {
-  border-color: #A78BFA !important;
-
-  outline: none !important;
-
-  --tw-ring-color: rgba(167, 139, 250, 0.65) !important;
-
-  box-shadow:
-    0 0 0 1px rgba(167, 139, 250, 0.35),
-    0 0 16px rgba(139, 92, 246, 0.22),
-    0 8px 28px rgba(0, 0, 0, 0.45) !important;
-
-  transform: translateY(-4px);
-  z-index: 5;
-}
-
-/* Override yellow borders and rings on poster wrappers */
-.group\/card:hover :is(
-  [class*="border-yellow"],
-  [class*="border-amber"],
-  [class*="border-orange"],
-  [class*="ring-yellow"],
-  [class*="ring-amber"],
-  [class*="ring-orange"]
-) {
-  border-color: #A78BFA !important;
-  outline-color: #A78BFA !important;
-  --tw-ring-color: rgba(167, 139, 250, 0.65) !important;
-}
-
-/* Poster image */
-.group\/card img {
-  transition:
-    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 650ms ease !important;
-}
-
-.group\/card:hover img {
-  transform: scale(1.045);
-  filter: brightness(1.07) saturate(1.08);
-}
-
-/* Smooth overlay transitions */
-.group\/card [class*="overlay"],
-.group\/card [class*="Overlay"] {
-  transition: opacity 500ms ease;
-}
-
-/* Play button */
-.group\/card button {
-  transition:
-    transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 350ms ease,
-    box-shadow 400ms ease !important;
-}
-
-.group\/card:hover button {
-  box-shadow: 0 0 22px rgba(167, 139, 250, 0.28);
-}
-
-/* Remove yellow focus and active outlines */
-.group\/card:focus,
-.group\/card:active {
-  outline-color: #A78BFA !important;
-}
 
 /* =========================================
    HORIZONTAL MOVIE RAILS
